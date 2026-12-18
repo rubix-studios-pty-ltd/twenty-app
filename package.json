@@ -52,17 +52,17 @@
     "update": "pnpm self-update && pnpm update --latest --recursive && pnpm install && pnpm prune && pnpm dedupe && pnpm run clean && pnpm run tauri:update"
   },
   "engines": {
-    "node": ">=24.24.0 <25 || >=26.15.0",
+    "node": ">=24.24.0 <25 || >=26.15.1",
     "pnpm": ">=10"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.93.0",
-    "next": "^16.5.2",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
     "next-themes": "^0.4.6",
-    "radix-ui": "^1.9.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "19.3.1",
     "sonner": "^2.0.8",
@@ -80,7 +80,7 @@
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "packageManager": "pnpm@12.29.0"
 }
