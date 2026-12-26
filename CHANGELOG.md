@@ -1,3 +1,15 @@
+## [0.4.0] - 2026-12-26
+
+### Fixed
+
+- **sec**: node image update upstream
+- **security**: node release version
+- update next
+- **node**: node security update
+
+### Changed
+
+- **tray**: simplify tray implementation and improve structure
 
 ## [0.3.0] - 2026-11-11
 
