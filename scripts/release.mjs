@@ -192,35 +192,43 @@ console.log('')
       }
     }
 
-    const sections = [
-      { title: 'Added', items: added },
-      { title: 'Fixed', items: fixed },
-      { title: 'Changed', items: changed },
-    ]
+    let entry = `## [${newVersion}] - ${today}`
+    let hasContent = false
 
-    const content = sections
-      .filter(({ items }) => items.length > 0)
-      .map(({ title, items }) => `### ${title}\n\n${items.map((e) => `- ${e}`).join('\n')}`)
-      .join('\n\n')
-
-    const entry = `## [${newVersion}] - ${today}\n\n${content || 'Maintenance release.'}`
+    if (added.length) {
+      entry += `\n\n### Added\n\n${added.map((e) => `- ${e}`).join('\n')}`
+      hasContent = true
+    }
+    if (fixed.length) {
+      entry += `\n\n### Fixed\n\n${fixed.map((e) => `- ${e}`).join('\n')}`
+      hasContent = true
+    }
+    if (changed.length) {
+      entry += `\n\n### Changed\n\n${changed.map((e) => `- ${e}`).join('\n')}`
+      hasContent = true
+    }
+    if (!hasContent) {
+      entry += '\n\nMaintenance release.'
+    }
 
     const changelogPath = path.join(ROOT_DIR, 'CHANGELOG.md')
     const changelog = fs.readFileSync(changelogPath, 'utf-8')
-    const marker = '\n## ['
-    const idx = changelog.indexOf(marker)
+
+    const marker = /^##[ \t]+\[?v?\d+\.\d+\.\d+\b.*$/m
+    const idx = changelog.search(marker)
 
     let updatedChangelog = ''
 
     if (idx !== -1) {
       const before = changelog.slice(0, idx).trimEnd()
       const after = changelog.slice(idx).trimStart()
-      updatedChangelog = `${before}\n\n${entry}\n\n${after}`
+
+      updatedChangelog = [before, entry, after].filter(Boolean).join('\n\n')
     } else {
-      updatedChangelog = `${changelog.trimEnd()}\n\n${entry}\n`
+      updatedChangelog = [changelog.trimEnd(), entry].filter(Boolean).join('\n\n')
     }
 
-    fs.writeFileSync(changelogPath, updatedChangelog)
+    fs.writeFileSync(changelogPath, `${updatedChangelog.trimEnd()}\n`)
     ok('CHANGELOG.md')
 
     console.log('')
